@@ -12,18 +12,16 @@ import SwiftUI
 
 struct AppView: View {
     //@State private var showTabBar: Bool = false
-    @AppStorage("showTabbarView") var showTabBar: Bool = false
+    @AppStorage("showTabbarView") var showTabBar: Bool = true
     
     var body: some View {
         AppViewBuilder(
             showTabBar: showTabBar,
             tabBarView: {
-                Color.red.ignoresSafeArea()
-                Text("Tabbar")
+                TabBarView()
             },
             onboardingView: {
-                Color.blue.ignoresSafeArea()
-                Text("Onboarding")
+                WelcomeView()
             }
         )
     }
