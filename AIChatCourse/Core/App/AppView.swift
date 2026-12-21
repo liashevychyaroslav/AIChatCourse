@@ -11,12 +11,11 @@ import SwiftUI
 // onboarding - signed out
 
 struct AppView: View {
-    //@State private var showTabBar: Bool = false
-    @AppStorage("showTabbarView") var showTabBar: Bool = true
+    @State private var appState: AppState = AppState()
     
     var body: some View {
         AppViewBuilder(
-            showTabBar: showTabBar,
+            showTabBar: appState.showTabBar,
             tabBarView: {
                 TabBarView()
             },
@@ -24,6 +23,7 @@ struct AppView: View {
                 WelcomeView()
             }
         )
+        .environment(appState)
     }
 }
 

@@ -21,7 +21,7 @@ struct ProfileView: View {
                 }
         }
         .sheet(isPresented: $showSettingsView) {
-            Text("Settings")
+            SettingsView()
         }
     }
 }
@@ -43,7 +43,6 @@ private extension ProfileView {
         showSettingsView = true
     }
 }
-
 
 #Preview {
     ProfileView()

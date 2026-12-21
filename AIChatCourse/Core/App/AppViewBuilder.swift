@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 struct AppViewBuilder<TabBarView: View, OnboardingView: View>: View {
     var showTabBar: Bool = false
     
