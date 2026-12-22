@@ -11,7 +11,11 @@ import SwiftUI
 // onboarding - signed out
 
 struct AppView: View {
-    @State private var appState: AppState = AppState()
+    @State private var appState: AppState
+    
+    init(appState: AppState = AppState()) {
+        self.appState = appState
+    }
     
     var body: some View {
         AppViewBuilder(

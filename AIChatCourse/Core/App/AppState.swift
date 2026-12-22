@@ -24,4 +24,3 @@ class AppState {
         showTabBar = showTabBarView
     }
 }
-

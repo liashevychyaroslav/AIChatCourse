@@ -8,7 +8,11 @@
 import SwiftUI
 
 struct ProfileView: View {
-    @State private var showSettingsView: Bool = false
+    @State private var showSettingsView: Bool
+    
+    init(showSettingsView: Bool = false) {
+        self.showSettingsView = showSettingsView
+    }
     
     var body: some View {
         NavigationStack {
@@ -39,7 +43,7 @@ private extension ProfileView {
 // MARK: - Business logic
 
 private extension ProfileView {
-    func onSettingsButtonPressed() -> () {
+    func onSettingsButtonPressed() {
         showSettingsView = true
     }
 }

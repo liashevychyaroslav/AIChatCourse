@@ -17,4 +17,3 @@ extension UserDefaults {
         set { standard.set(newValue, forKey: Keys.showTabBarView) }
     }
 }
-

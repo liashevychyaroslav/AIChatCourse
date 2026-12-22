@@ -8,10 +8,20 @@
 import SwiftUI
 
 struct AppViewBuilder<TabBarView: View, OnboardingView: View>: View {
-    var showTabBar: Bool = false
+    var showTabBar: Bool
     
     @ViewBuilder var tabBarView: TabBarView
     @ViewBuilder var onboardingView: OnboardingView
+    
+    init(
+        showTabBar: Bool = false,
+        @ViewBuilder tabBarView: () -> TabBarView,
+        @ViewBuilder onboardingView: () -> OnboardingView
+    ) {
+        self.showTabBar = showTabBar
+        self.tabBarView = tabBarView()
+        self.onboardingView = onboardingView()
+    }
     
     var body: some View {
         ZStack {

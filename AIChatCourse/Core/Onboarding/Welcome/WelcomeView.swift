@@ -8,20 +8,101 @@
 import SwiftUI
 
 struct WelcomeView: View {
+    @Environment(\.openURL) private var openURL
+    
     var body: some View {
         NavigationStack {
-            VStack {
-                Text("Welcome")
-                    .frame(maxHeight: .infinity)
+            VStack(spacing: 8) {
+                ImageLoaderView()
+                    .ignoresSafeArea()
                 
-                NavigationLink {
-                    OnboardingCompletedView()
-                } label: {
-                    Text("Get started")
-                        .callToActionButton()
+                titleSection
+                    .padding(.top, 24)
+                
+                VStack {
+                    ctaButtons
+                        .padding(16)
+                    
+                    policyLinks
                 }
             }
-            .padding(16)
+        }
+    }
+}
+
+// MARK: Views
+
+private extension WelcomeView {
+    var titleSection: some View {
+        VStack {
+            Text("AI Chat 💬")
+                .font(.largeTitle)
+                .fontWeight(.semibold)
+            
+            Text("YouTube @SwiftfulThinking")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+    
+    var ctaButtons: some View {
+        VStack(spacing: 8) {
+            NavigationLink {
+                OnboardingCompletedView()
+            } label: {
+                Text("Get started")
+                    .callToActionButton()
+            }
+            
+            Button(action: onSignInButtonTapped) {
+                Text("Already have an account? Sign in")
+                    .underline()
+                    .font(.body)
+                    .foregroundStyle(.black)
+            }
+        }
+    }
+    
+    var policyLinks: some View {
+        HStack {
+            Button(action: onTermsOfServiceButtonTapped) {
+                Text("Terms of service")
+            }
+            
+            Circle()
+                .fill(.accent)
+                .frame(width: 4, height: 4)
+            
+            Button(action: onPrivacyPolicyButtonTapped) {
+                Text("Privacy policy")
+            }
+        }
+        .foregroundStyle(.accent)
+    }
+}
+
+// MARK: - Actions
+
+private extension WelcomeView {
+    func onSignInButtonTapped() {
+        
+    }
+    
+    func onTermsOfServiceButtonTapped() {
+        open(Constants.URL.termsOfService)
+    }
+
+    func onPrivacyPolicyButtonTapped() {
+        open(Constants.URL.privacyPolicy)
+    }
+    
+    func open(_ urlString: String) {
+        guard let url = URL(string: urlString) else { return }
+
+        if #available(iOS 26, *) {
+            openURL(url, prefersInApp: true)
+        } else {
+            openURL(url)
         }
     }
 }
