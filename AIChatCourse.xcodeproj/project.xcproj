@@ -21,7 +21,26 @@
   ],
   "files": [
     { "kind": "folder", "path": "AIChatCourse", "target-membership": [ "AIChatCourse" ] },
-    { "kind": "folder", "path": "AIChatCourseTests", "target-membership": [ "AIChatCourseTests" ] },
+    {
+      "kind": "folder",
+      "path": "AIChatCourseTests",
+      "target-membership": [
+        "AIChatCourseTests",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "AIChatCourse",
+          "inclusions": [
+            "RouletteView.swift",
+          ],
+        }, {
+          "target": "AIChatCourseTests",
+          "exclusions": [
+            "RouletteView.swift",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "AIChatCourseUITests", "target-membership": [ "AIChatCourseUITests" ] },
     {
       "kind": "group",

@@ -24,7 +24,7 @@ struct AppView: View {
                 TabBarView()
             },
             onboardingView: {
-                WelcomeView()
+                OnboardingWelcomeView()
             }
         )
         .environment(appState)

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct WelcomeView: View {
+struct OnboardingWelcomeView: View {
     @Environment(\.openURL) private var openURL
     
     var body: some View {
@@ -32,7 +32,7 @@ struct WelcomeView: View {
 
 // MARK: Views
 
-private extension WelcomeView {
+private extension OnboardingWelcomeView {
     var titleSection: some View {
         VStack {
             Text("AI Chat 💬")
@@ -48,7 +48,7 @@ private extension WelcomeView {
     var ctaButtons: some View {
         VStack(spacing: 8) {
             NavigationLink {
-                OnboardingCompletedView()
+                OnboardingIntroView()
             } label: {
                 Text("Get started")
                     .callToActionButton()
@@ -83,7 +83,7 @@ private extension WelcomeView {
 
 // MARK: - Actions
 
-private extension WelcomeView {
+private extension OnboardingWelcomeView {
     func onSignInButtonTapped() {
         
     }
@@ -108,5 +108,5 @@ private extension WelcomeView {
 }
 
 #Preview {
-    WelcomeView()
+    OnboardingWelcomeView()
 }
