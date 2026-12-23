@@ -17,20 +17,18 @@ struct OnboardingColorView: View {
             colorGrid
                 .padding(.horizontal, 24)
         }
-        .safeAreaInset(
-            edge: .bottom,
-            alignment: .center,
-            spacing: 16) {
-                ZStack {
-                    if let selectedColor {
-                        ctaButton
-                            .transition(AnyTransition.move(edge: .bottom))
-                    }
+        .bottomBar(content: {
+            ZStack {
+                if let selectedColor {
+                    ctaButton(selectedColor: selectedColor)
+                        .transition(AnyTransition.move(edge: .bottom))
                 }
-                .padding(24)
-                .background(Color(uiColor: .systemBackground))
             }
-            .animation(.smooth(duration: 0.5), value: selectedColor)
+            .padding(24)
+            .background(Color(uiColor: .systemBackground))
+        })
+        .animation(.smooth(duration: 0.5), value: selectedColor)
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
@@ -67,9 +65,9 @@ private extension OnboardingColorView {
         }
     }
     
-    var ctaButton: some View {
+    private func ctaButton(selectedColor: Color) -> some View {
         NavigationLink {
-            OnboardingCompletedView()
+            OnboardingCompletedView(selectedColor: selectedColor)
         } label: {
             Text("Continue")
                 .callToActionButton()
