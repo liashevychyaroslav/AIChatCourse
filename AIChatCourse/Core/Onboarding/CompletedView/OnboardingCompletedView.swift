@@ -66,8 +66,6 @@ private extension OnboardingCompletedView {
     }
 }
 
-
-
 #Preview {
     NavigationStack {
         OnboardingCompletedView()

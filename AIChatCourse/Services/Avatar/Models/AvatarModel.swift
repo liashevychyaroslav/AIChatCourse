@@ -8,8 +8,9 @@
 import Foundation
 
 // Structs by the default are sendable, because they are value types
+// Immutable struct(all inside is let)
 
-struct AvatarModel {
+struct AvatarModel: Hashable {
     let avatarId: String
     let name: String?
     let characterOption: CharacterOption?
@@ -43,29 +44,3 @@ struct AvatarModel {
         self.dateCreated = dateCreated
     }
 }
-
-enum CharacterOption: String {
-    case man, woman, alien, dog, cat
-    
-    static var `default`: Self {
-        .man
-    }
-}
-
-enum CharacterAction: String {
-    case smiling, sitting, eating, drinking, walking, shopping, studying, working, relaxing, fighting, crying
-    
-    static var `default`: Self {
-        .smiling
-    }
-}
-
-enum CharacterLocation: String {
-    case park, mall, museum, city, desert, forest, space
-    
-    static var `default`: Self {
-        .park
-    }
-}
-
-
