@@ -1,8 +1,8 @@
 //
-//  View+ViewModifier.swift
+//  CallToActionButtonModifier.swift
 //  AIChatCourse
 //
-//  Created by Yaroslav Liashevych on 2026. 12. 21..
+//  Created by Yaroslav Liashevych on 2026. 12. 24..
 //
 
 import SwiftUI
@@ -16,11 +16,5 @@ struct CallToActionButtonModifier: ViewModifier {
             .frame(height: 55)
             .background(.accent)
             .clipShape(.rect(cornerRadius: 16))
-    }
-}
-
-extension View {
-    func callToActionButton() -> some View {
-        modifier(CallToActionButtonModifier())
     }
 }

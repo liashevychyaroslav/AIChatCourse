@@ -1,5 +1,5 @@
 //
-//  HeroView.swift
+//  HeroCellView.swift
 //  AIChatCourse
 //
 //  Created by Yaroslav Liashevych on 2026. 12. 23..
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct HeroView: View {
+struct HeroCellView: View {
     private var title: String?
     private var subtitle: String?
     private var imageName: String?
@@ -38,15 +38,13 @@ struct HeroView: View {
                 .foregroundStyle(.white)
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    backgroundLinearGradient
-                )
+                .addingGradientBackgroundForText()
             }
             .clipShape(.rect(cornerRadius: 16))
     }
 }
 
-private extension HeroView {
+private extension HeroCellView {
     func image(imageName: String?) -> some View {
         ZStack {
             if let imageName {
@@ -73,15 +71,15 @@ private extension HeroView {
 #Preview {
     ScrollView {
         VStack {
-            HeroView()
+            HeroCellView()
                 .frame(width: 300, height: 200)
-            HeroView(imageName: nil)
+            HeroCellView(imageName: nil)
                 .frame(width: 300, height: 200)
-            HeroView(title: nil)
+            HeroCellView(title: nil)
                 .frame(width: 300, height: 200)
-            HeroView(subtitle: nil)
+            HeroCellView(subtitle: nil)
                 .frame(width: 300, height: 200)
-            HeroView()
+            HeroCellView()
                 .frame(width: 200, height: 400)
         }
         .frame(maxWidth: .infinity)

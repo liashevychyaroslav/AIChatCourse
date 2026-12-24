@@ -88,7 +88,7 @@ private extension CarouselView {
 
 #Preview {
     CarouselView(items: AvatarModel.mocks) { item in
-        HeroView(
+        HeroCellView(
             title: item.name,
             subtitle: item.characterDescription,
             imageName: item.profileImageName
