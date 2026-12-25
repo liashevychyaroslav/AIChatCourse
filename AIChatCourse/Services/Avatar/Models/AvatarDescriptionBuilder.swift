@@ -29,6 +29,6 @@ struct AvatarDescriptionBuilder {
     }
     
     var characterDescription: String {
-        "A \(characterOption.rawValue) that is \(characterAction.rawValue) in the \(characterLocation.rawValue)"
+        "\(characterOption.rawValue.withIndefiniteArticle(capitalized: true)) that is \(characterAction.rawValue) in the \(characterLocation.rawValue)"
     }
 }
