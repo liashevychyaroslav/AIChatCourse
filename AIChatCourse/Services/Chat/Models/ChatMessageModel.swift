@@ -27,4 +27,9 @@ struct ChatMessageModel {
         self.content = content
         self.seenByIds = seenByIds
     }
+    
+    func hasBeenSeenBy(userId: String) -> Bool {
+        guard let seenByIds else { return false }
+        return seenByIds.contains(userId)
+    }
 }

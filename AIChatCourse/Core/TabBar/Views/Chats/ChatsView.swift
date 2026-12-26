@@ -13,11 +13,29 @@ struct ChatsView: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(chats) { chat in
-                    Text(chat.id)
+                ForEach(
+                    chats
+                ) { chat in
+                    Button {
+                        //
+                    } label: {
+                        ChatRowCellViewBuilder(
+                            currentUserId: nil, // TODO: - Add current user id
+                            chat: chat) {
+                                try? await Task.sleep(for: .seconds(1))
+                                return .mock
+                            } getLastChatMesaage: {
+                                try? await Task.sleep(for: .seconds(1))
+                                return .mock
+                            }
+                    }
+                    .buttonStyle(.highlight)
+                    .removeListRowFormatting()
                 }
             }
-            .navigationTitle("Chats")
+            .navigationTitle(
+                "Chats"
+            )
         }
     }
 }
